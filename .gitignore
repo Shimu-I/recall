@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+frontend/dist/
+.env
+# Runtime data (keep folder structure only)
+data/database/*
+data/transcripts/*
+data/notes/*
+data/exports/*
+!data/*/.gitkeep
+*.tsbuildinfo
