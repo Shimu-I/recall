@@ -1,9 +1,13 @@
 from datetime import UTC, datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import DateTime, Integer, String, Text
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database.base import Base
+
+if TYPE_CHECKING:
+    from app.models.transcript import Transcript
 
 
 def _utcnow() -> datetime:
@@ -23,3 +27,7 @@ class Video(Base):
     language: Mapped[str | None] = mapped_column(String(16))
     description: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+
+    transcript: Mapped["Transcript | None"] = relationship(
+        cascade="all, delete-orphan", uselist=False, passive_deletes=True
+    )
