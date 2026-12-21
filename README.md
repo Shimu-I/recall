@@ -1,5 +1,7 @@
 # Recall
 
+[![CI](https://github.com/Shimu-I/recall/actions/workflows/ci.yml/badge.svg)](https://github.com/Shimu-I/recall/actions/workflows/ci.yml)
+
 Local-first tool that turns YouTube videos into source-faithful study notes.
 
 > *Preserve what the speaker teaches. Improve how the information is organized. Never invent what the speaker did not say.*

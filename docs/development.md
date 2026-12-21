@@ -94,3 +94,9 @@ Chosen for later milestones (not installed yet): yt-dlp 2026.11.23, faster-whisp
 - [x] Responsive: sidebar becomes a menu button on narrow screens; rows show status icons only
 - [x] Checked in a real browser (Chromium via Playwright) with mocked API data for all states and a phone-width screen. The mockup's "JS" avatar is not built: Recall has no user accounts
 - The UI palette is violet; exported DOCX/PDF documents keep their sapphire-blue styling
+
+## Continuous integration (patch 010)
+- [x] `.github/workflows/ci.yml`: on every push to `main` and every pull request, GitHub Actions runs backend `ruff check`, `ruff format --check` and `pytest` (Python 3.12, with Pango installed for the PDF tests), and frontend `typecheck`, `vitest` and the production build (Node 22)
+- [x] Same commands as `scripts/test.sh`, plus the frontend build; pip and npm downloads are cached
+- [ ] First run on GitHub pending. Local runs of the same commands pass
+- Deployment: Recall is local-first and needs Ollama, so there is no hosted deployment. Options for later: a release workflow that attaches a built frontend to a GitHub Release, or a Docker image
