@@ -12,3 +12,7 @@ data/notes/*
 data/exports/*
 !data/*/.gitkeep
 *.tsbuildinfo
+
+# Delivered patches and zips
+*.patch
+*.zip
