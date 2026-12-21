@@ -27,8 +27,21 @@ class Settings(BaseSettings):
         default_factory=lambda: ["http://localhost:5173", "http://127.0.0.1:5173"]
     )
 
-    # Local LLM server. The model itself is chosen in Milestone 3, after asking the user.
+    # Local LLM server. Recall never downloads models itself: install one with `ollama pull`.
     ollama_host: str = "http://127.0.0.1:11434"
+    # Default model, changeable per request and here. Pick one that fits 16 GB RAM, CPU only.
+    ollama_model: str = "qwen2.5:3b-instruct"
+    ollama_timeout_seconds: int = 900
+    ollama_num_ctx: int = 4096
+    ollama_max_output_tokens: int = 1500
+
+    # Transcript chunking (words approximate tokens; keep chunks well below num_ctx).
+    chunk_target_words: int = 600
+    chunk_overlap_segments: int = 2
+
+    # Background worker. One job at a time keeps CPU/RAM use predictable.
+    worker_enabled: bool = True
+    worker_poll_seconds: float = 1.0
 
     @property
     def database_dir(self) -> Path:
