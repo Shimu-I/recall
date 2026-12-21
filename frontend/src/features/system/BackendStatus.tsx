@@ -41,13 +41,13 @@ export function BackendStatus() {
   return (
     <section aria-labelledby="status-heading" className="rounded-md border border-slate-200 p-5">
       <div className="flex items-center justify-between">
-        <h2 id="status-heading" className="text-base font-semibold text-sapphire-700">
+        <h2 id="status-heading" className="text-base font-semibold text-brand-700">
           System status
         </h2>
         <button
           type="button"
           onClick={reload}
-          className="inline-flex items-center gap-1.5 rounded px-2 py-1 text-xs text-slate-600 hover:bg-sapphire-50"
+          className="inline-flex items-center gap-1.5 rounded px-2 py-1 text-xs text-slate-600 hover:bg-brand-50"
         >
           <RefreshCw className="h-3.5 w-3.5" aria-hidden /> Refresh
         </button>

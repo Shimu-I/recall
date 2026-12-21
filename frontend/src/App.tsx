@@ -1,18 +1,24 @@
 import { Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
-import { ComingSoon } from "./pages/ComingSoon";
+import { About } from "./pages/About";
 import { Dashboard } from "./pages/Dashboard";
+import { GenerateNotes } from "./pages/GenerateNotes";
+import { Library } from "./pages/Library";
+import { NoteEditor } from "./pages/NoteEditor";
+import { Queue } from "./pages/Queue";
+import { Settings } from "./pages/Settings";
 
 export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Dashboard />} />
-        <Route path="generate" element={<ComingSoon title="Generate Notes" milestone="Milestone 2" />} />
-        <Route path="library" element={<ComingSoon title="My Library" milestone="Milestone 6" />} />
-        <Route path="queue" element={<ComingSoon title="Processing Queue" milestone="Milestone 7" />} />
-        <Route path="settings" element={<ComingSoon title="Settings" milestone="Milestone 6" />} />
-        <Route path="about" element={<ComingSoon title="About" milestone="Milestone 8" />} />
+        <Route path="generate" element={<GenerateNotes />} />
+        <Route path="library" element={<Library />} />
+        <Route path="library/:noteId" element={<NoteEditor />} />
+        <Route path="queue" element={<Queue />} />
+        <Route path="settings" element={<Settings />} />
+        <Route path="about" element={<About />} />
       </Route>
     </Routes>
   );
